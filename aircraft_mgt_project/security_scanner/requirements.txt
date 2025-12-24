@@ -1,0 +1,36 @@
+# ============================================
+# requirements.txt - Version Simplifiée 2025
+# ============================================
+
+# Django & REST Framework
+Django>=4.2.16
+djangorestframework>=3.15.2
+
+# HTTP Requests
+requests>=2.32.3
+
+# Environment Variables
+python-dotenv>=1.0.1
+
+# Security Tools (Traditional Scanner)
+bandit>=1.7.9
+safety>=3.2.0
+
+# Google Gemini AI
+google-generativeai>=0.7.0
+
+# LangChain (optionnel pour le moment)
+# langchain>=0.3.15
+# langchain-google-genai>=2.0.0
+
+# Utilities
+Jinja2>=3.1.4
+PyYAML>=6.0.2
+
+# Optional (pour de beaux logs)
+rich>=13.8.1
+tqdm>=4.66.5
+
+# Testing (optionnel)
+# pytest>=8.3.3
+# pytest-django>=4.9.0

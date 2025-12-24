@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport OWASP Top 10 - 20251129_235245</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #1a202c;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 40px;
+            background: #f7fafc;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+        }
+        
+        .stat-value {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            color: #718096;
+            font-size: 1.1em;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section-title {
+            font-size: 2em;
+            margin: 40px 0 20px 0;
+            color: #2d3748;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .owasp-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .owasp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .owasp-header h2 {
+            color: #2d3748;
+            font-size: 1.5em;
+        }
+        
+        .badge {
+            padding: 8px 20px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .severity-breakdown {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f7fafc;
+            border-radius: 8px;
+        }
+        
+        .severity-breakdown span {
+            font-size: 0.95em;
+        }
+        
+        .vulnerabilities-list {
+            margin-top: 20px;
+        }
+        
+        .vuln-item {
+            background: #f7fafc;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #cbd5e0;
+        }
+        
+        .vuln-item.critical {
+            border-left-color: #dc2626;
+            background: #fee;
+        }
+        
+        .vuln-item.high {
+            border-left-color: #f97316;
+            background: #fef3f2;
+        }
+        
+        .vuln-item.medium {
+            border-left-color: #eab308;
+            background: #fefce8;
+        }
+        
+        .vuln-item.low {
+            border-left-color: #22c55e;
+            background: #f0fdf4;
+        }
+        
+        .vuln-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .vuln-title {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #1a202c;
+        }
+        
+        .vuln-severity {
+            padding: 4px 12px;
+            border-radius: 12px;
+            color: white;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        
+        .vuln-details {
+            margin-top: 10px;
+        }
+        
+        .vuln-detail {
+            margin: 8px 0;
+            font-size: 0.95em;
+        }
+        
+        .vuln-detail strong {
+            color: #4a5568;
+            display: inline-block;
+            width: 120px;
+        }
+        
+        .code-snippet {
+            background: #2d3748;
+            color: #68d391;
+            padding: 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        
+        .remediation {
+            background: #e6fffa;
+            border-left: 4px solid #38b2ac;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 6px;
+        }
+        
+        .remediation strong {
+            color: #234e52;
+        }
+        
+        .footer {
+            background: #2d3748;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛡️ Rapport OWASP Top 10</h1>
+            <p>Analyse de sécurité selon les standards OWASP 2021</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Généré le 29/11/2025 à 23:52</p>
+        </div>
+        
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-label">Score de Sécurité</div>
+                <div class="stat-value" style="color: #dc2626;">
+                    0/100
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Vulnérabilités</div>
+                <div class="stat-value" style="color: #667eea;">23</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Catégories OWASP Impactées</div>
+                <div class="stat-value" style="color: #764ba2;">
+                    1/10
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <h2 class="section-title">📋 Vulnérabilités par Catégorie OWASP</h2>
+            
+            <div class="owasp-card" style="border-left: 5px solid #dc2626;">
+                <div class="owasp-header">
+                    <h2>A05: Security Misconfiguration</h2>
+                    <span class="badge" style="background: #dc2626;">23 vulnérabilités</span>
+                </div>
+                <div class="severity-breakdown">
+                    <span class="sev-critical">🔴 Critical: 1</span>
+                    <span class="sev-high">🟠 High: 5</span>
+                    <span class="sev-medium">🟡 Medium: 10</span>
+                    <span class="sev-low">🟢 Low: 7</span>
+                </div>
+                <div class="vulnerabilities-list">
+                    
+            <div class="vuln-item low">
+                <div class="vuln-header">
+                    <span class="vuln-title">Unknown</span>
+                    <span class="vuln-severity" style="background: #22c55e;">
+                        LOW
+                    </span>
+                </div>
+                <div class="vuln-details">
+                    <div class="vuln-detail">
+                        <strong>📁 Fichier:</strong> 
+                        settings.py
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>📍 Ligne:</strong> 
+                        23
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>⚠️ Description:</strong> 
+                        Possible hardcoded password: 'django-insecure-&nb+r@v1+y3wc)5hxyfjx^a4**(_hvhbos56)l1m$n72(8t$m%'
+                    </div>
+                    <div class="code-snippet">22 # SECURITY WARNING: keep the secret key used in production secret!
+23 SECRET_KEY = "django-insecure-&nb+r@v1+y3wc)5hxyfjx^a4**(_hvhbos56)l1m$n72(8t$m%"
+24</div>
+                    <div class="remediation">
+                        <strong>💡 Solution:</strong> 
+                        See Bandit documentation
+                    </div>
+                </div>
+            </div>
+            
+            <div class="vuln-item low">
+                <div class="vuln-header">
+                    <span class="vuln-title">Unknown</span>
+                    <span class="vuln-severity" style="background: #22c55e;">
+                        LOW
+                    </span>
+                </div>
+                <div class="vuln-details">
+                    <div class="vuln-detail">
+                        <strong>📁 Fichier:</strong> 
+                        Monitoring_Middleware.py
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>📍 Ligne:</strong> 
+                        145
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>⚠️ Description:</strong> 
+                        Try, Except, Pass detected.
+                    </div>
+                    <div class="code-snippet">144                     data['body'] = dict(request.POST.items())
+145             except:
+146                 pass
+147</div>
+                    <div class="remediation">
+                        <strong>💡 Solution:</strong> 
+                        See Bandit documentation
+                    </div>
+                </div>
+            </div>
+            
+            <div class="vuln-item medium">
+                <div class="vuln-header">
+                    <span class="vuln-title">Unknown</span>
+                    <span class="vuln-severity" style="background: #eab308;">
+                        MEDIUM
+                    </span>
+                </div>
+                <div class="vuln-details">
+                    <div class="vuln-detail">
+                        <strong>📁 Fichier:</strong> 
+                        Monitoring_Middleware.py
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>📍 Ligne:</strong> 
+                        300
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>⚠️ Description:</strong> 
+                        Possible binding to all interfaces.
+                    </div>
+                    <div class="code-snippet">299         else:
+300             ip = request.META.get('REMOTE_ADDR', '0.0.0.0')
+301         return ip</div>
+                    <div class="remediation">
+                        <strong>💡 Solution:</strong> 
+                        See Bandit documentation
+                    </div>
+                </div>
+            </div>
+            
+            <div class="vuln-item low">
+                <div class="vuln-header">
+                    <span class="vuln-title">Unknown</span>
+                    <span class="vuln-severity" style="background: #22c55e;">
+                        LOW
+                    </span>
+                </div>
+                <div class="vuln-details">
+                    <div class="vuln-detail">
+                        <strong>📁 Fichier:</strong> 
+                        main_traditional.py
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>📍 Ligne:</strong> 
+                        156
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>⚠️ Description:</strong> 
+                        Try, Except, Pass detected.
+                    </div>
+                    <div class="code-snippet">155                     print("✅ Rapport ouvert dans votre navigateur")
+156             except:
+157                 pass
+158</div>
+                    <div class="remediation">
+                        <strong>💡 Solution:</strong> 
+                        See Bandit documentation
+                    </div>
+                </div>
+            </div>
+            
+            <div class="vuln-item medium">
+                <div class="vuln-header">
+                    <span class="vuln-title">Unknown</span>
+                    <span class="vuln-severity" style="background: #eab308;">
+                        MEDIUM
+                    </span>
+                </div>
+                <div class="vuln-details">
+                    <div class="vuln-detail">
+                        <strong>📁 Fichier:</strong> 
+                        scanner_test.py
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>📍 Ligne:</strong> 
+                        10
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>⚠️ Description:</strong> 
+                        Call to requests without timeout
+                    </div>
+                    <div class="code-snippet">9     try:
+10         response = requests.get(models_url)
+11         if response.status_code == 200:</div>
+                    <div class="remediation">
+                        <strong>💡 Solution:</strong> 
+                        See Bandit documentation
+                    </div>
+                </div>
+            </div>
+            
+            <div class="vuln-item low">
+                <div class="vuln-header">
+                    <span class="vuln-title">Unknown</span>
+                    <span class="vuln-severity" style="background: #22c55e;">
+                        LOW
+                    </span>
+                </div>
+                <div class="vuln-details">
+                    <div class="vuln-detail">
+                        <strong>📁 Fichier:</strong> 
+                        test_traditionnel.py
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>📍 Ligne:</strong> 
+                        70
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>⚠️ Description:</strong> 
+                        Try, Except, Pass detected.
+                    </div>
+                    <div class="code-snippet">69                 print("✅ Opened in browser")
+70         except:
+71             pass
+72</div>
+                    <div class="remediation">
+                        <strong>💡 Solution:</strong> 
+                        See Bandit documentation
+                    </div>
+                </div>
+            </div>
+            
+            <div class="vuln-item low">
+                <div class="vuln-header">
+                    <span class="vuln-title">Unknown</span>
+                    <span class="vuln-severity" style="background: #22c55e;">
+                        LOW
+                    </span>
+                </div>
+                <div class="vuln-details">
+                    <div class="vuln-detail">
+                        <strong>📁 Fichier:</strong> 
+                        traditionnel_security_scanner.py
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>📍 Ligne:</strong> 
+                        11
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>⚠️ Description:</strong> 
+                        Consider possible security implications associated with the subprocess module.
+                    </div>
+                    <div class="code-snippet">10 import logging
+11 import subprocess
+12 from pathlib import Path</div>
+                    <div class="remediation">
+                        <strong>💡 Solution:</strong> 
+                        See Bandit documentation
+                    </div>
+                </div>
+            </div>
+            
+            <div class="vuln-item low">
+                <div class="vuln-header">
+                    <span class="vuln-title">Unknown</span>
+                    <span class="vuln-severity" style="background: #22c55e;">
+                        LOW
+                    </span>
+                </div>
+                <div class="vuln-details">
+                    <div class="vuln-detail">
+                        <strong>📁 Fichier:</strong> 
+                        traditionnel_security_scanner.py
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>📍 Ligne:</strong> 
+                        85
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>⚠️ Description:</strong> 
+                        Starting a process with a partial executable path
+                    </div>
+                    <div class="code-snippet">84         try:
+85             result = subprocess.run(
+86                 ["bandit", "-r", str(self.project_path), "-f", "json"],
+87                 capture_output=True, text=True, check=False
+88    </div>
+                    <div class="remediation">
+                        <strong>💡 Solution:</strong> 
+                        See Bandit documentation
+                    </div>
+                </div>
+            </div>
+            
+            <div class="vuln-item low">
+                <div class="vuln-header">
+                    <span class="vuln-title">Unknown</span>
+                    <span class="vuln-severity" style="background: #22c55e;">
+                        LOW
+                    </span>
+                </div>
+                <div class="vuln-details">
+                    <div class="vuln-detail">
+                        <strong>📁 Fichier:</strong> 
+                        traditionnel_security_scanner.py
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>📍 Ligne:</strong> 
+                        189
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>⚠️ Description:</strong> 
+                        Try, Except, Pass detected.
+                    </div>
+                    <div class="code-snippet">188                             )
+189         except Exception:
+190             pass  # Fichier non parsable → ignoré
+191</div>
+                    <div class="remediation">
+                        <strong>💡 Solution:</strong> 
+                        See Bandit documentation
+                    </div>
+                </div>
+            </div>
+            
+            <div class="vuln-item high">
+                <div class="vuln-header">
+                    <span class="vuln-title">Unknown</span>
+                    <span class="vuln-severity" style="background: #f97316;">
+                        HIGH
+                    </span>
+                </div>
+                <div class="vuln-details">
+                    <div class="vuln-detail">
+                        <strong>📁 Fichier:</strong> 
+                        settings.py
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>📍 Ligne:</strong> 
+                        26
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>⚠️ Description:</strong> 
+                        DEBUG mode should never be enabled in production
+                    </div>
+                    <div class="code-snippet">DEBUG = True</div>
+                    <div class="remediation">
+                        <strong>💡 Solution:</strong> 
+                        Set DEBUG = False and use environment-specific settings
+                    </div>
+                </div>
+            </div>
+            
+            <div class="vuln-item medium">
+                <div class="vuln-header">
+                    <span class="vuln-title">Unknown</span>
+                    <span class="vuln-severity" style="background: #eab308;">
+                        MEDIUM
+                    </span>
+                </div>
+                <div class="vuln-details">
+                    <div class="vuln-detail">
+                        <strong>📁 Fichier:</strong> 
+                        Ai_agent_scanner.py
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>📍 Ligne:</strong> 
+                        402
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>⚠️ Description:</strong> 
+                        Security issue: xss
+                    </div>
+                    <div class="code-snippet">'xss': 'Remove mark_safe() and |safe filters. Enable template auto-escaping.',</div>
+                    <div class="remediation">
+                        <strong>💡 Solution:</strong> 
+                        Apply secure coding best practices
+                    </div>
+                </div>
+            </div>
+            
+            <div class="vuln-item medium">
+                <div class="vuln-header">
+                    <span class="vuln-title">Unknown</span>
+                    <span class="vuln-severity" style="background: #eab308;">
+                        MEDIUM
+                    </span>
+                </div>
+                <div class="vuln-details">
+                    <div class="vuln-detail">
+                        <strong>📁 Fichier:</strong> 
+                        Ai_agent_scanner.py
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>📍 Ligne:</strong> 
+                        403
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>⚠️ Description:</strong> 
+                        Security issue: csrf_exempt
+                    </div>
+                    <div class="code-snippet">'csrf': 'Remove @csrf_exempt decorators. Enable CSRF middleware.',</div>
+                    <div class="remediation">
+                        <strong>💡 Solution:</strong> 
+                        Apply secure coding best practices
+                    </div>
+                </div>
+            </div>
+            
+            <div class="vuln-item medium">
+                <div class="vuln-header">
+                    <span class="vuln-title">Unknown</span>
+                    <span class="vuln-severity" style="background: #eab308;">
+                        MEDIUM
+                    </span>
+                </div>
+                <div class="vuln-details">
+                    <div class="vuln-detail">
+                        <strong>📁 Fichier:</strong> 
+                        config.py
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>📍 Ligne:</strong> 
+                        100
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>⚠️ Description:</strong> 
+                        Security issue: xss
+                    </div>
+                    <div class="code-snippet">r'\|safe',</div>
+                    <div class="remediation">
+                        <strong>💡 Solution:</strong> 
+                        Apply secure coding best practices
+                    </div>
+                </div>
+            </div>
+            
+            <div class="vuln-item medium">
+                <div class="vuln-header">
+                    <span class="vuln-title">Unknown</span>
+                    <span class="vuln-severity" style="background: #eab308;">
+                        MEDIUM
+                    </span>
+                </div>
+                <div class="vuln-details">
+                    <div class="vuln-detail">
+                        <strong>📁 Fichier:</strong> 
+                        config.py
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>📍 Ligne:</strong> 
+                        106
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>⚠️ Description:</strong> 
+                        Security issue: csrf_exempt
+                    </div>
+                    <div class="code-snippet">r'@csrf_exempt',</div>
+                    <div class="remediation">
+                        <strong>💡 Solution:</strong> 
+                        Apply secure coding best practices
+                    </div>
+                </div>
+            </div>
+            
+            <div class="vuln-item critical">
+                <div class="vuln-header">
+                    <span class="vuln-title">Unknown</span>
+                    <span class="vuln-severity" style="background: #dc2626;">
+                        CRITICAL
+                    </span>
+                </div>
+                <div class="vuln-details">
+                    <div class="vuln-detail">
+                        <strong>📁 Fichier:</strong> 
+                        llm_analyzer.py
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>📍 Ligne:</strong> 
+                        342
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>⚠️ Description:</strong> 
+                        Security issue: sql_injection
+                    </div>
+                    <div class="code-snippet">cursor.execute(query)</div>
+                    <div class="remediation">
+                        <strong>💡 Solution:</strong> 
+                        Apply secure coding best practices
+                    </div>
+                </div>
+            </div>
+            
+            <div class="vuln-item medium">
+                <div class="vuln-header">
+                    <span class="vuln-title">Unknown</span>
+                    <span class="vuln-severity" style="background: #eab308;">
+                        MEDIUM
+                    </span>
+                </div>
+                <div class="vuln-details">
+                    <div class="vuln-detail">
+                        <strong>📁 Fichier:</strong> 
+                        llm_analyzer.py
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>📍 Ligne:</strong> 
+                        113
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>⚠️ Description:</strong> 
+                        Security issue: xss
+                    </div>
+                    <div class="code-snippet">2. XSS (mark_safe, |safe, innerHTML)</div>
+                    <div class="remediation">
+                        <strong>💡 Solution:</strong> 
+                        Apply secure coding best practices
+                    </div>
+                </div>
+            </div>
+            
+            <div class="vuln-item medium">
+                <div class="vuln-header">
+                    <span class="vuln-title">Unknown</span>
+                    <span class="vuln-severity" style="background: #eab308;">
+                        MEDIUM
+                    </span>
+                </div>
+                <div class="vuln-details">
+                    <div class="vuln-detail">
+                        <strong>📁 Fichier:</strong> 
+                        llm_analyzer.py
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>📍 Ligne:</strong> 
+                        114
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>⚠️ Description:</strong> 
+                        Security issue: csrf_exempt
+                    </div>
+                    <div class="code-snippet">3. CSRF issues (@csrf_exempt)</div>
+                    <div class="remediation">
+                        <strong>💡 Solution:</strong> 
+                        Apply secure coding best practices
+                    </div>
+                </div>
+            </div>
+            
+            <div class="vuln-item high">
+                <div class="vuln-header">
+                    <span class="vuln-title">Unknown</span>
+                    <span class="vuln-severity" style="background: #f97316;">
+                        HIGH
+                    </span>
+                </div>
+                <div class="vuln-details">
+                    <div class="vuln-detail">
+                        <strong>📁 Fichier:</strong> 
+                        llm_analyzer.py
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>📍 Ligne:</strong> 
+                        274
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>⚠️ Description:</strong> 
+                        DEBUG mode should never be enabled in production
+                    </div>
+                    <div class="code-snippet">- DEBUG = True in production</div>
+                    <div class="remediation">
+                        <strong>💡 Solution:</strong> 
+                        Set DEBUG = False and use environment-specific settings
+                    </div>
+                </div>
+            </div>
+            
+            <div class="vuln-item medium">
+                <div class="vuln-header">
+                    <span class="vuln-title">Unknown</span>
+                    <span class="vuln-severity" style="background: #eab308;">
+                        MEDIUM
+                    </span>
+                </div>
+                <div class="vuln-details">
+                    <div class="vuln-detail">
+                        <strong>📁 Fichier:</strong> 
+                        traditionnel_security_scanner.py
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>📍 Ligne:</strong> 
+                        28
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>⚠️ Description:</strong> 
+                        Security issue: xss
+                    </div>
+                    <div class="code-snippet">"xss": [r'mark_safe\(', r'\|safe\b'],</div>
+                    <div class="remediation">
+                        <strong>💡 Solution:</strong> 
+                        Apply secure coding best practices
+                    </div>
+                </div>
+            </div>
+            
+            <div class="vuln-item medium">
+                <div class="vuln-header">
+                    <span class="vuln-title">Unknown</span>
+                    <span class="vuln-severity" style="background: #eab308;">
+                        MEDIUM
+                    </span>
+                </div>
+                <div class="vuln-details">
+                    <div class="vuln-detail">
+                        <strong>📁 Fichier:</strong> 
+                        traditionnel_security_scanner.py
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>📍 Ligne:</strong> 
+                        29
+                    </div>
+                    <div class="vuln-detail">
+                        <strong>⚠️ Description:</strong> 
+                        Security issue: csrf_exempt
+                    </div>
+                    <div class="code-snippet">"csrf_exempt": [r'@csrf_exempt'],</div>
+                    <div class="remediation">
+                        <strong>💡 Solution:</strong> 
+                        Apply secure coding best practices
+                    </div>
+                </div>
+            </div>
+            <p style="color:#718096; text-align:center; margin-top:20px;">... et 3 autres vulnérabilités</p>
+                </div>
+            </div>
+            
+        </div>
+        
+        <div class="footer">
+            <p>Rapport généré par AI Security Scanner</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Classification selon OWASP Top 10 2021</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,124 @@
+
+================================================================================
+                    SECURITY SCAN REPORT SUMMARY
+================================================================================
+
+Generated: 2025-11-29 17:22:23
+Project: C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project
+Scan Duration: 0.97 seconds
+
+================================================================================
+                            STATISTICS
+================================================================================
+
+Security Score: 0/100
+Total Vulnerabilities: 32
+Files Analyzed: 7
+
+Severity Breakdown:
+  - Critical: 9
+  - High:     14
+  - Medium:   9
+  - Low:      0
+
+Detection Source:
+  - Traditional Scanner: 32
+  - AI Agent: 0
+
+================================================================================
+                        TOP VULNERABILITIES
+================================================================================
+
+
+[1] sql_injection - CRITICAL
+    File: C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\config.py (Line 59)
+    Description: SQL Injection vulnerability detected
+    OWASP: A03:2021-Injection
+    Remediation: Use Django ORM or parameterized queries instead of raw SQL
+
+[2] sql_injection - CRITICAL
+    File: C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\config.py (Line 60)
+    Description: SQL Injection vulnerability detected
+    OWASP: A03:2021-Injection
+    Remediation: Use Django ORM or parameterized queries instead of raw SQL
+
+[3] sql_injection - CRITICAL
+    File: C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\llm_analyzer.py (Line 349)
+    Description: SQL Injection vulnerability detected
+    OWASP: A03:2021-Injection
+    Remediation: Use Django ORM or parameterized queries instead of raw SQL
+
+[4] sql_injection - CRITICAL
+    File: C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\llm_analyzer.py (Line 348)
+    Description: SQL Injection vulnerability detected
+    OWASP: A03:2021-Injection
+    Remediation: Use Django ORM or parameterized queries instead of raw SQL
+
+[5] sql_injection - CRITICAL
+    File: C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\Report_Generator.py (Line 614)
+    Description: SQL Injection vulnerability detected
+    OWASP: A03:2021-Injection
+    Remediation: Use Django ORM or parameterized queries instead of raw SQL
+
+[6] sql_injection - CRITICAL
+    File: C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\Vulnerability_detector.py (Line 323)
+    Description: SQL Injection vulnerability detected
+    OWASP: A03:2021-Injection
+    Remediation: Use Django ORM or parameterized queries instead of raw SQL
+
+[7] insecure_deserialization - CRITICAL
+    File: C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\Vulnerability_detector.py (Line 199)
+    Description: Insecure deserialization detected
+    OWASP: A08:2021-Software and Data Integrity Failures
+    Remediation: Avoid pickle/eval. Use JSON for data serialization
+
+[8] insecure_deserialization - CRITICAL
+    File: C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\Vulnerability_detector.py (Line 200)
+    Description: Insecure deserialization detected
+    OWASP: A08:2021-Software and Data Integrity Failures
+    Remediation: Avoid pickle/eval. Use JSON for data serialization
+
+[9] insecure_deserialization - CRITICAL
+    File: C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\Vulnerability_detector.py (Line 201)
+    Description: Insecure deserialization detected
+    OWASP: A08:2021-Software and Data Integrity Failures
+    Remediation: Avoid pickle/eval. Use JSON for data serialization
+
+[10] hardcoded_secrets - HIGH
+    File: C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\aircraft_mgt_project\settings.py (Line 23)
+    Description: Hardcoded secret detected
+    OWASP: A02:2021-Cryptographic Failures
+    Remediation: Use environment variables or secret management system
+
+================================================================================
+
+                        RECOMMENDATIONS
+================================================================================
+
+1. xss (11 occurrences)
+   Remove mark_safe() and |safe filters. Enable template auto-escaping.
+   Priority: MEDIUM
+
+2. csrf (8 occurrences)
+   Remove @csrf_exempt decorators. Enable CSRF middleware.
+   Priority: MEDIUM
+
+3. sql_injection (6 occurrences)
+   Use Django ORM exclusively. Avoid raw SQL queries.
+   Priority: HIGH
+
+4. insecure_deserialization (3 occurrences)
+   Use JSON instead of pickle. Validate all inputs.
+   Priority: HIGH
+
+5. hardcoded_secrets (2 occurrences)
+   Move all secrets to environment variables.
+   Priority: MEDIUM
+
+6. security_misconfiguration (2 occurrences)
+   Review and fix according to security best practices
+   Priority: MEDIUM
+
+================================================================================
+End of Report
+================================================================================

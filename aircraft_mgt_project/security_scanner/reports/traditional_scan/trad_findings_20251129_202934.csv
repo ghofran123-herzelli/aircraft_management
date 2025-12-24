@@ -1,0 +1,33 @@
+severity,vulnerability_type,file_path,line_number,description,source
+LOW,Possible hardcoded password,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\aircraft_mgt_project\settings.py,23,Possible hardcoded password: 'django-insecure-&nb+r@v1+y3wc)5hxyfjx^a4**(_hvhbos56)l1m$n72(8t$m%',bandit
+LOW,"Try, Except, Pass detected.",C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\Monitoring_Middleware.py,145,"Try, Except, Pass detected.",bandit
+MEDIUM,Possible binding to all interfaces.,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\Monitoring_Middleware.py,300,Possible binding to all interfaces.,bandit
+LOW,Consider possible security implications associated with the subprocess module.,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\traditionnel_security_scanner.py,11,Consider possible security implications associated with the subprocess module.,bandit
+LOW,Starting a process with a partial executable path,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\traditionnel_security_scanner.py,85,Starting a process with a partial executable path,bandit
+LOW,subprocess call - check for execution of untrusted input.,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\traditionnel_security_scanner.py,85,subprocess call - check for execution of untrusted input.,bandit
+LOW,"Try, Except, Pass detected.",C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\traditionnel_security_scanner.py,189,"Try, Except, Pass detected.",bandit
+HIGH,Debug True,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\aircraft_mgt_project\settings.py,26,DEBUG mode should never be enabled in production,custom_patterns
+CRITICAL,Secret Key Hardcoded,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\aircraft_mgt_project\settings.py,23,Django SECRET_KEY must not be hardcoded,custom_patterns
+MEDIUM,Xss,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\Ai_agent_scanner.py,402,Security issue: xss,custom_patterns
+MEDIUM,Csrf Exempt,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\Ai_agent_scanner.py,403,Security issue: csrf_exempt,custom_patterns
+MEDIUM,Xss,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\config.py,76,Security issue: xss,custom_patterns
+MEDIUM,Csrf Exempt,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\config.py,82,Security issue: csrf_exempt,custom_patterns
+CRITICAL,Sql Injection,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\llm_analyzer.py,349,Security issue: sql_injection,custom_patterns
+MEDIUM,Xss,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\traditionnel_security_scanner.py,28,Security issue: xss,custom_patterns
+MEDIUM,Csrf Exempt,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\traditionnel_security_scanner.py,29,Security issue: csrf_exempt,custom_patterns
+HIGH,Hardcoded Secret,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\traditionnel_security_scanner.py,32,Secrets should be stored in environment variables,custom_patterns
+HIGH,Debug True,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\traditionnel_security_scanner.py,203,DEBUG mode should never be enabled in production,custom_patterns
+HIGH,Debug True,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\traditionnel_security_scanner.py,210,DEBUG mode should never be enabled in production,custom_patterns
+CRITICAL,Sql Injection,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\Vulnerability_detector.py,323,Security issue: sql_injection,custom_patterns
+MEDIUM,Xss,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\Vulnerability_detector.py,63,Security issue: xss,custom_patterns
+MEDIUM,Xss,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\Vulnerability_detector.py,64,Security issue: xss,custom_patterns
+MEDIUM,Xss,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\Vulnerability_detector.py,82,Security issue: xss,custom_patterns
+MEDIUM,Xss,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\Vulnerability_detector.py,331,Security issue: xss,custom_patterns
+MEDIUM,Csrf Exempt,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\Vulnerability_detector.py,153,Security issue: csrf_exempt,custom_patterns
+MEDIUM,Csrf Exempt,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\Vulnerability_detector.py,160,Security issue: csrf_exempt,custom_patterns
+MEDIUM,Csrf Exempt,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\Vulnerability_detector.py,163,Security issue: csrf_exempt,custom_patterns
+HIGH,Hardcoded Secret,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\Vulnerability_detector.py,235,Secrets should be stored in environment variables,custom_patterns
+HIGH,Hardcoded Secret,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\Vulnerability_detector.py,325,Secrets should be stored in environment variables,custom_patterns
+CRITICAL,Insecure Deserialization,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\Vulnerability_detector.py,199,Security issue: insecure_deserialization,custom_patterns
+CRITICAL,Insecure Deserialization,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\security_scanner\Vulnerability_detector.py,200,Security issue: insecure_deserialization,custom_patterns
+HIGH,Debug Mode Enabled,C:\Users\MEDIA TEK\aircraft_mangement_project_in_django\aircraft_mgt_project\aircraft_mgt_project\settings.py,26,DEBUG = True in production exposes sensitive information,django_settings

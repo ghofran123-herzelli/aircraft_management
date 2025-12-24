@@ -78,9 +78,9 @@ WSGI_APPLICATION = "aircraft_mgt_project.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": "aircraft_db1",
-        "USER":"bi1_user",
-        "PASSWORD":"pR4u3JZHsUlffVqTt1LXcGuHc3IowLd9Z88oxMBlHvs=",
+        "NAME": "aircraft_db",
+        "USER":"bis1_user",
+        "PASSWORD":"ghof123",
         "HOST":'localhost',
         "PORT": 5432
 
